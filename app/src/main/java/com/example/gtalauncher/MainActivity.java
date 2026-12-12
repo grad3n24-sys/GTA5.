@@ -18,8 +18,8 @@ import org.json.JSONObject;
 
 public class MainActivity extends Activity {
 
-    // Имя пакета игры, которую нужно запускать. Поменяй на своё.
-        static final String GAME_PACKAGE = "com.thegwchr.fuzzy";
+    static final String GAME_PACKAGE = "com.thegwchr.fuzzy";
+    static final String GAME_ACTIVITY = "com.thegwchr.fuzzy.GTAVNativeActivity";
     static final int PICK_FOLDER = 1;
 
     WebView web;
@@ -81,12 +81,21 @@ public class MainActivity extends Activity {
     }
 
     void launchGame() {
-        Intent i = getPackageManager().getLaunchIntentForPackage(GAME_PACKAGE);
-        if (i != null) {
+        try {
+            // Пробуем запустить саму игру напрямую
+            Intent i = new Intent();
+            i.setClassName(GAME_PACKAGE, GAME_ACTIVITY);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
-        } else {
-            Toast.makeText(this, "Игра не установлена: " + GAME_PACKAGE,
+        } catch (Exception e) {
+            // Не вышло: показываем причину и открываем лаунчер порта
+            Toast.makeText(this, "Прямой запуск не удался: " + e.getMessage(),
                     Toast.LENGTH_LONG).show();
+            Intent fallback = getPackageManager().getLaunchIntentForPackage(GAME_PACKAGE);
+            if (fallback != null) {
+                startActivity(fallback);
+            }
         }
     }
 }
+        
