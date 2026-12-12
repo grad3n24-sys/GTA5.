@@ -150,7 +150,7 @@ function render(){
 }
 
 /* Выбор папки */
-var MARK=['gta5.exe','playgta5.exe','playgtav.exe','gta5_enhanced.exe','gtavlauncher.exe','x64a.rpf','update.rpf','commandline.txt'];
+var MARK=['androida.rpf','androidb.rpf','androidc.rpf','androidd.rpf','gta5.exe','playgtav.exe','x64a.rpf','update.rpf'];
 function accept(name,files){
  var ok=files.some(function(f){return MARK.indexOf(f.toLowerCase())>-1});
  if(!ok){toast('В этой папке нет файлов GTA V. Выберите папку с игрой');return}
