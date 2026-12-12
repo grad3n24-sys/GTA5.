@@ -19,7 +19,7 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
 
     // Имя пакета игры, которую нужно запускать. Поменяй на своё.
-    static final String GAME_PACKAGE = "com.rockstargames.gtav";
+        static final String GAME_PACKAGE = "com.thegwchr.fuzzy";
     static final int PICK_FOLDER = 1;
 
     WebView web;
