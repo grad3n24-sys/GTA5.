@@ -10,4 +10,211 @@
 :root{--bg:#12100f;--card:#1c1917;--line:#2e2924;--text:#f1ece3;--mute:#9b9287;--sun:#f4a340;--rose:#e0566b;--ok:#6fcf8f;--btn-text:#1a1208;
 --h:'Barlow Condensed','Arial Narrow',sans-serif;--b:'Manrope',system-ui,sans-serif;box-sizing:border-box;
 padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"])
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12100f}}
+:root[data-theme="dark"]{--bg:#12100f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:400 15px/1.45 var(--b);overflow:hidden}
+#app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:12px 16px 16px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
+.brand{font:700 22px var(--h);letter-spacing:.04em}
+.brand i{font-style:normal;color:var(--sun)}
+.ver{font-size:12px;color:var(--mute)}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{position:relative;z-index:1;background:none;border:0;color:var(--mute);font:700 17px var(--h);letter-spacing:.05em;padding:10px;cursor:pointer;transition:color .2s}
+.tabs button.on{color:var(--btn-text)}
+.pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--sun);border-radius:10px;transition:transform .25s}
+.tabs[data-m="online"] .pill{transform:translateX(100%)}
+.hero{position:relative;flex:1;min-height:0;margin:14px 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,16,15,.96) 8%,rgba(18,16,15,.1) 60%)}
+.cover{position:absolute;left:16px;top:16px;width:84px;height:84px;border-radius:14px;background:#fff;border:3px solid #111;display:grid;place-items:center;text-align:center;font:700 15px/.95 var(--h);color:#111;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.cover b{display:block;font-size:26px;color:#2e8a4f}
+.info{position:absolute;left:18px;right:18px;bottom:16px}
+.info h1{font:700 34px/1 var(--h);margin:0 0 6px;letter-spacing:.02em}
+.info p{margin:0 0 12px;color:#cfc7ba;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #4a4239;background:rgba(18,16,15,.6);color:var(--text);border-radius:999px;padding:6px 12px;font:600 13px var(--b);cursor:pointer}
+.chip.on{background:var(--text);color:#111;border-color:var(--text)}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:10px;min-height:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.dot.ok{background:var(--ok)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px;display:none}
+.bar div{height:100%;width:0;background:var(--sun);transition:width .3s}
+.main{width:100%;border:0;border-radius:16px;background:var(--sun);color:var(--btn-text);font:700 24px var(--h);letter-spacing:.06em;padding:16px;cursor:pointer}
+.main:active{transform:scale(.98)}
+.main:disabled{opacity:.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sec{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px;font:600 15px var(--b);cursor:pointer}
+.sec small{color:var(--sun);font-weight:700}
+.stats{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--mute)}
+.stats b{color:var(--text);font-weight:600}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:82%;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;border:1px solid var(--line);padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .28s;z-index:6}
+.sheet.on{transform:none}
+.sheet h2{font:700 26px var(--h);margin:0 0 12px;letter-spacing:.03em}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.item span small{display:block;color:var(--mute);font-size:12px}
+.sw{appearance:none;width:46px;height:28px;border-radius:14px;background:#3a342d;position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw:before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw:checked{background:var(--sun)}.sw:checked:before{transform:translateX(18px)}
+select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font:600 14px var(--b)}
+.link{background:none;border:0;color:var(--sun);font:700 14px var(--b);padding:0;cursor:pointer}
+.danger{color:var(--rose)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--text);color:#111;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:9;max-width:88%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><div class="brand">LOS SANTOS <i>LAUNCHER</i></div><div class="ver">v1.0 · GTA V</div></div>
+  <div class="tabs" id="tabs" data-m="story"><div class="pill"></div>
+    <button data-m="story" class="on">Сюжет</button><button data-m="online">Онлайн</button></div>
+
+  <div class="hero" id="hero">
+    <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a4a"/><stop offset=".45" stop-color="#c25a6b"/><stop offset=".75" stop-color="#f4a340"/><stop offset="1" stop-color="#f7d58a"/></linearGradient></defs>
+      <rect width="400" height="520" fill="url(#sky)"/><circle cx="270" cy="330" r="62" fill="#fbe5ae"/>
+      <path d="M0 380 L30 340 L60 372 L95 320 L130 370 L170 345 L210 385 L260 350 L310 390 L350 335 L400 375 V520H0Z" fill="#3a2540"/>
+      <g fill="#1d1420"><rect x="20" y="400" width="30" height="120"/><rect x="58" y="380" width="24" height="140"/><rect x="92" y="410" width="36" height="110"/><rect x="300" y="395" width="28" height="125"/><rect x="336" y="370" width="22" height="150"/><rect x="364" y="405" width="40" height="115"/></g>
+      <path d="M320 520 C318 440 328 380 350 330 M350 330 q-40 -10 -60 18 M350 330 q40 -14 60 14 M350 330 q-14 -36 -50 -40 M350 330 q18 -36 52 -36" stroke="#0e0a10" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="shade"></div>
+    <div class="cover"><div>grand<br>theft<br>auto<b>V</b></div></div>
+    <div class="info"><h1 id="mTitle">Сюжетный режим</h1><p id="mDesc"></p><div class="chips" id="chips"></div></div>
+  </div>
+
+  <div class="status"><span class="dot" id="dot"></span><span id="stText"></span></div>
+  <div class="bar" id="bar"><div id="barFill"></div></div>
+  <button class="main" id="main"></button>
+  <div class="row">
+    <button class="sec" id="bMods">Моды <small id="modCount"></small></button>
+    <button class="sec" id="bSet">Настройки</button>
+  </div>
+  <div class="stats"><span>Папка: <b id="sPath">не выбрана</b></span><span>В игре: <b id="sTime">0 ч</b></span></div>
+</div>
+
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="shMods" role="dialog" aria-label="Моды">
+  <h2>Моды</h2><div id="modList"></div>
+  <div class="item"><button class="link" id="addMod">+ Добавить мод (.asi, .dll, .rpf, .zip)</button></div>
+  <input type="file" id="modFile" accept=".asi,.dll,.rpf,.zip,.rar,.7z" multiple hidden>
+</div>
+<div class="sheet" id="shSet" role="dialog" aria-label="Настройки">
+  <h2>Настройки</h2>
+  <div class="item"><span>Графика<small>Пресет запуска</small></span><select id="gfx"><option>Низкая</option><option>Средняя</option><option>Высокая</option></select></div>
+  <div class="item"><span>Язык игры</span><select id="lang"><option>Русский</option><option>English</option></select></div>
+  <div class="item"><span>Пропускать заставки<small>Быстрее до меню</small></span><input type="checkbox" class="sw" id="skip"></div>
+  <div class="item"><span>Режим производительности<small>Меньше нагрев и расход батареи</small></span><input type="checkbox" class="sw" id="perf"></div>
+  <div class="item"><span>Проверять файлы перед запуском<small>Найдёт повреждённые данные</small></span><input type="checkbox" class="sw" id="verify"></div>
+  <div class="item"><span>Папка с игрой<small id="setPath">не выбрана</small></span><button class="link" id="chg">Изменить</button></div>
+  <div class="item"><button class="link danger" id="reset">Сбросить лаунчер</button></div>
+</div>
+<input type="file" id="dirFallback" webkitdirectory multiple hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S={mode:'story',path:'',mins:0,mods:[{n:'Зелёное небо (графика)',on:false},{n:'Улучшенные текстуры дорог',on:false},{n:'Scripthook V',on:false}],
+ opt:{gfx:'Средняя',lang:'Русский',skip:true,perf:false,verify:true},session:'Публичная',char:'Майкл'};
+try{var r=localStorage.getItem('gtaL');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem('gtaL',JSON.stringify(S))}catch(e){}}
+var tt;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2600)}
+
+var M={story:{t:'Сюжетный режим',d:'Три героя, один город. Продолжи историю с последнего сохранения.',c:['Майкл','Франклин','Тревор'],k:'char'},
+ online:{t:'GTA Online',d:'Ограбления, гонки и свободный режим вместе с друзьями.',c:['Публичная','Друзья','Закрытая'],k:'session'}};
+
+function render(){
+ var m=M[S.mode],has=!!S.path;
+ $('tabs').dataset.m=S.mode;
+ document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.m===S.mode)});
+ $('mTitle').textContent=m.t;$('mDesc').textContent=m.d;
+ $('chips').innerHTML='';
+ m.c.forEach(function(c){var b=document.createElement('button');b.className='chip'+(S[m.k]===c?' on':'');b.textContent=c;
+  b.onclick=function(){S[m.k]=c;save();render()};$('chips').appendChild(b)});
+ $('dot').className='dot'+(has?' ok':'');
+ $('stText').textContent=has?'Игра готова':'Игра не найдена. Укажите папку, где установлена GTA V';
+ $('main').textContent=has?'Играть':'Найти папку с GTA 5';
+ $('sPath').textContent=has?S.path:'не выбрана';$('setPath').textContent=has?S.path:'не выбрана';
+ $('sTime').textContent=(S.mins/60).toFixed(S.mins<600?1:0)+' ч';
+ var n=S.mods.filter(function(x){return x.on}).length;$('modCount').textContent=n?'· вкл. '+n:'';
+ ['gfx','lang'].forEach(function(k){$(k).value=S.opt[k]});['skip','perf','verify'].forEach(function(k){$(k).checked=S.opt[k]});
+ $('modList').innerHTML='';
+ S.mods.forEach(function(x,i){var d=document.createElement('div');d.className='item';
+  d.innerHTML='<span></span><input type="checkbox" class="sw">';d.firstChild.textContent=x.n;
+  var cb=d.lastChild;cb.checked=x.on;cb.onchange=function(){x.on=cb.checked;save();render()};$('modList').appendChild(d)});
+}
+
+/* Выбор папки */
+var MARK=['gta5.exe','playgta5.exe','playgtav.exe','gta5_enhanced.exe','gtavlauncher.exe','x64a.rpf','update.rpf','commandline.txt'];
+function accept(name,files){
+ var ok=files.some(function(f){return MARK.indexOf(f.toLowerCase())>-1});
+ if(!ok){toast('В этой папке нет файлов GTA V. Выберите папку с игрой');return}
+ S.path=name;save();render();toast('Папка найдена. Можно играть')
+}
+window.onFolderPicked=function(name,list){accept(name,list||[])};
+async function pick(){
+ if(window.Android&&window.Android.pickFolder){window.Android.pickFolder();return}
+ if(window.showDirectoryPicker){
+  try{var h=await window.showDirectoryPicker({mode:'read'});var f=[];
+   for await(var e of h.values()){f.push(e.name)}accept(h.name,f);return;
+  }catch(e){if(e.name==='AbortError')return}
+ }
+ $('dirFallback').click();
+}
+$('dirFallback').onchange=function(e){
+ var l=[].slice.call(e.target.files);if(!l.length)return;
+ var root=(l[0].webkitRelativePath||'').split('/')[0]||'GTA V';
+ accept(root,l.map(function(f){return f.name}));e.target.value='';
+};
+
+/* Запуск */
+var busy=false;
+function launch(){
+ if(busy)return;busy=true;var steps=[];
+ if(S.opt.verify)steps.push('Проверка файлов…');
+ if(S.mods.some(function(x){return x.on}))steps.push('Подключение модов…');
+ steps.push('Запуск '+M[S.mode].t+'…');
+ var bar=$('bar'),fill=$('barFill'),b=$('main');bar.style.display='block';b.disabled=true;var i=0;
+ (function next(){
+  if(i>=steps.length){
+   fill.style.width='100%';
+   var q=new URLSearchParams({path:S.path,mode:S.mode,gfx:S.opt.gfx,lang:S.opt.lang,skip:+S.opt.skip,perf:+S.opt.perf,
+     mods:S.mods.filter(function(x){return x.on}).map(function(x){return x.n}).join(',')});
+   setTimeout(function(){
+    try{location.href='gta5launcher://start?'+q}catch(e){}
+    S.mins+=1;save();
+    bar.style.display='none';fill.style.width='0';b.disabled=false;busy=false;render();
+    toast('Команда запуска отправлена');
+   },500);return}
+  $('stText').textContent=steps[i];fill.style.width=((i+1)/(steps.length+1)*100)+'%';i++;setTimeout(next,900);
+ })();
+}
+$('main').onclick=function(){S.path?launch():pick()};
+$('chg').onclick=pick;
+
+/* Вкладки и свайп */
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){S.mode=b.dataset.m;save();render()}});
+var x0=null;$('hero').addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+$('hero').addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;
+ if(Math.abs(d)>50){S.mode=d<0?'online':'story';save();render()}x0=null});
+
+/* Шторки */
+function open(id){$('bg').classList.add('on');$(id).classList.add('on')}
+function close(){$('bg').classList.remove('on');document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('on')})}
+$('bMods').onclick=function(){open('shMods')};$('bSet').onclick=function(){open('shSet')};$('bg').onclick=close;
+$('addMod').onclick=function(){$('modFile').click()};
+$('modFile').onchange=function(e){[].forEach.call(e.target.files,function(f){S.mods.push({n:f.name,on:true})});save();render();toast('Мод добавлен');e.target.value=''};
+['gfx','lang'].forEach(function(k){$(k).onchange=function(){S.opt[k]=$(k).value;save()}});
+['skip','perf','verify'].forEach(function(k){$(k).onchange=function(){S.opt[k]=$(k).checked;save()}});
+$('reset').onclick=function(){if($('reset').dataset.s){try{localStorage.removeItem('gtaL')}catch(e){}location.reload()}
+ else{$('reset').dataset.s=1;$('reset').textContent='Нажмите ещё раз для сброса';setTimeout(function(){delete $('reset').dataset.s;$('reset').textContent='Сбросить лаунчер'},3000)}};
+render();
+})();
+</script>
+</body>
+</html>
